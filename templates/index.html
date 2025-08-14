@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<form method="POST" class="mb-4">
+    <div class="input-group">
+        <input type="url" name="long_url" class="form-control" placeholder="Enter long URL" required>
+        <button type="submit" class="btn btn-primary">Shorten</button>
+    </div>
+</form>
+
+{% if urls %}
+<h5>Recent Links</h5>
+<ul class="list-group">
+    {% for u in urls %}
+        <li class="list-group-item">
+            <a href="{{ u.short_code }}" target="_blank">{{ request.url_root }}{{ u.short_code }}</a> → {{ u.long_url }}
+        </li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}
